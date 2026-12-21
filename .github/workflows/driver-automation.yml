@@ -1,0 +1,33 @@
+name: RouteIQ Driver Automation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  driver-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Run Cucumber tests
+        run: npm test
+        env:
+          BASE_URL: ${{ secrets.ROUTEIQ_BASE_URL }}
+          ORG_CODE: ${{ secrets.ROUTEIQ_ORG_CODE }}
+          TEST_EMAIL: ${{ secrets.ROUTEIQ_TEST_EMAIL }}
+          TEST_PASSWORD: ${{ secrets.ROUTEIQ_TEST_PASSWORD }}
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: routeiq-driver-test-artifacts
+          path: |
+            reports/
+            screenshots/
