@@ -1,0 +1,19 @@
+{
+  "name": "routeiq-driver-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hybrid Playwright and Cucumber automation for RouteIQ Driver Management",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:driver": "cucumber-js features/driver",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "report": "node support/generate-report.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "@playwright/test": "^1.58.0",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "multiple-cucumber-html-reporter": "^3.9.2"
+  }
+}
