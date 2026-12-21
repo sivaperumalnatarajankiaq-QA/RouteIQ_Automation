@@ -1,0 +1,16 @@
+{
+  "validDriver": {
+    "name": "Arun Kumar",
+    "mobile": "9876501234",
+    "emergencyContact": "9876505678",
+    "aadhaar": "123456789012",
+    "licence": "TN-38-2020-0012345",
+    "licenceClass": "HGV",
+    "licenceExpiry": "2030-09-30",
+    "hub": "Bhiwandi Central Hub",
+    "zone": "Thane",
+    "shift": "Morning"
+  },
+  "invalidAadhaar": ["12345678901", "1234567890123", "12345A789012"],
+  "invalidLicence": ["TN3820200012345", "TN-3A-2020-0012345", "TN-38-20-0012345", "TN-38-2020-123456"]
+}
