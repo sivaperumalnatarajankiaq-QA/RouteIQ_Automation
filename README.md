@@ -6,7 +6,7 @@ Hybrid UI automation starter using **JavaScript + Playwright + Cucumber** with P
 - Driver list and navigation
 - Add and edit driver
 - Aadhaar: exactly 12 numeric digits
-- Driving licence: `SS-RR-YYYY-NNNNNNN` (15 alphanumeric characters excluding 3 hyphens; 18 displayed characters)
+- Driving licence: `SS-RR-YYYY-NNNNNNN` (15 alphanumeric characters)
 - Search and filters
 - CSV import
 - Positive and negative validations
